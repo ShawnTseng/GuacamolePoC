@@ -1,0 +1,22 @@
+version: '3'
+services:
+  guacd:
+    image: guacamole/guacd:1.5.4
+    container_name: test-guacd
+    restart: always
+    ports:
+      - "4822:4822"
+
+  guacamole-web:
+    image: guacamole/guacamole:1.5.4
+    container_name: test-web
+    depends_on:
+      - guacd
+    ports:
+      - "8080:8080"
+    environment:
+      GUACD_HOSTNAME: guacd
+      GUACD_PORT: 4822
+      GUACAMOLE_HOME: /data
+    volumes:
+      - ./user-mapping.xml:/data/user-mapping.xml:ro
